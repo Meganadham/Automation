@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Dummy image for download tests">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a202c" />
+      <stop offset="100%" stop-color="#2b6cb0" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)" />
+  <g fill="none" stroke="#ffffff" stroke-width="2" opacity="0.3">
+    <circle cx="120" cy="80" r="52" />
+    <circle cx="560" cy="290" r="36" />
+    <rect x="220" y="70" width="220" height="120" rx="10" />
+  </g>
+  <text x="320" y="190" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="36" fill="#ffffff" font-weight="700">
+    megaqa.in
+  </text>
+</svg>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playwright Practice Page</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================================================================
+       NAVIGATION / LINKS — get_by_role("link"), get_by_role("navigation")
+       ================================================================ -->
+  <nav id="main-nav" role="navigation" aria-label="Main Navigation" class="navbar">
+    <div class="nav-brand">
+      <a href="#" id="nav-brand-link" class="brand-link" data-testid="brand-link">PracticeApp</a>
+    </div>
+    <ul class="nav-links" role="list">
+      <li><a href="#home-section"   id="nav-home"    class="nav-link active" name="nav-home"    data-testid="nav-home"    role="link">Home</a></li>
+      <li><a href="#forms-section"  id="nav-forms"   class="nav-link"        name="nav-forms"   data-testid="nav-forms"   role="link">Forms</a></li>
+      <li><a href="#tables-section" id="nav-tables"  class="nav-link"        name="nav-tables"  data-testid="nav-tables"  role="link">Tables</a></li>
+      <li><a href="#dynamic-section"id="nav-dynamic" class="nav-link"        name="nav-dynamic" data-testid="nav-dynamic" role="link">Dynamic</a></li>
+      <li><a href="#widgets-section"id="nav-widgets" class="nav-link"        name="nav-widgets" data-testid="nav-widgets" role="link">Widgets</a></li>
+      <!-- HOVER MENU — get_by_role("menuitem"), hover() + submenu -->
+      <li class="dropdown-menu-item" id="dropdown-parent">
+        <a href="#" id="nav-more" class="nav-link dropdown-trigger" role="menuitem" data-testid="nav-more">More ▾</a>
+        <ul id="dropdown-submenu" class="dropdown-submenu" role="menu">
+          <li><a href="#alerts-section"   id="submenu-alerts"   class="submenu-link" role="menuitem" data-testid="submenu-alerts">Alerts</a></li>
+          <li><a href="#dragdrop-section" id="submenu-dragdrop" class="submenu-link" role="menuitem" data-testid="submenu-dragdrop">Drag &amp; Drop</a></li>
+          <li><a href="#upload-section"   id="submenu-upload"   class="submenu-link" role="menuitem" data-testid="submenu-upload">File Upload</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ================================================================
+       HERO / HOME SECTION — headings, paragraphs, buttons, text
+       ================================================================ -->
+  <main id="main-content">
+    <section id="home-section" class="section" data-testid="home-section">
+
+      <!-- BREADCRUMB — page.locator(".breadcrumb") -->
+      <nav aria-label="Breadcrumb" class="breadcrumb" id="breadcrumb" data-testid="breadcrumb">
+        <a href="#" id="breadcrumb-home" class="breadcrumb-link" data-testid="breadcrumb-home">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="#home-section" id="breadcrumb-current" class="breadcrumb-link active" aria-current="page">Overview</a>
+      </nav>
+
+      <!-- HEADINGS — get_by_role("heading") -->
+      <h1 id="page-title" class="page-title" data-testid="page-title">Playwright Practice Page</h1>
+      <h2 id="page-subtitle" class="page-subtitle" data-testid="page-subtitle">All Element Types for Automation</h2>
+
+      <!-- TEXT — get_by_text() -->
+      <p id="intro-text" class="intro-text" data-testid="intro-text">
+        This page contains every element type needed to practise Playwright locators.
+      </p>
+      <p id="static-paragraph" class="static-paragraph">Static paragraph text used for get_by_text locator.</p>
+
+      <!-- BUTTONS — get_by_role("button") -->
+      <div id="button-group" class="button-group" data-testid="button-group">
+        <button id="btn-primary"   name="btn-primary"   class="btn btn-primary"   type="button" data-testid="btn-primary"   aria-label="Primary Button">Primary Button</button>
+        <button id="btn-secondary" name="btn-secondary" class="btn btn-secondary" type="button" data-testid="btn-secondary" aria-label="Secondary Button">Secondary Button</button>
+        <button id="btn-disabled"  name="btn-disabled"  class="btn btn-disabled"  type="button" data-testid="btn-disabled"  disabled>Disabled Button</button>
+        <!-- TOOLTIP — hover() -->
+        <button id="btn-tooltip"   name="btn-tooltip"   class="btn btn-info tooltip-trigger" type="button" data-testid="btn-tooltip" aria-label="Help" aria-describedby="tooltip-text">
+          Help &#9432;
+        </button>
+        <span id="tooltip-text" role="tooltip" class="tooltip-box" data-testid="tooltip-text">Need help? Hover to see this tooltip.</span>
+      </div>
+
+      <!-- ALERTS — window.alert demo button -->
+      <div id="alerts-section" class="section-inner" data-testid="alerts-section">
+        <h3 id="alerts-heading" class="section-heading" data-testid="alerts-heading">Browser Alerts</h3>
+        <button id="btn-alert"   name="btn-alert"   class="btn btn-warning" type="button" data-testid="btn-alert"   onclick="triggerAlert()">Trigger Alert</button>
+        <button id="btn-confirm" name="btn-confirm" class="btn btn-warning" type="button" data-testid="btn-confirm" onclick="triggerConfirm()">Trigger Confirm</button>
+        <button id="btn-prompt"  name="btn-prompt"  class="btn btn-warning" type="button" data-testid="btn-prompt"  onclick="triggerPrompt()">Trigger Prompt</button>
+        <p id="alert-result" class="result-text" data-testid="alert-result"></p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FORMS SECTION — inputs, labels, checkboxes, radio, select
+         ================================================================ -->
+    <section id="forms-section" class="section" data-testid="forms-section">
+      <h2 id="forms-heading" class="section-heading" data-testid="forms-heading">Forms &amp; Inputs</h2>
+
+      <form id="login-form" name="login-form" class="form-card" data-testid="login-form" autocomplete="off" novalidate>
+        <h3 id="login-form-title" class="form-title" data-testid="login-form-title">Login Form</h3>
+
+        <!-- TEXT INPUT with label — get_by_label(), get_by_placeholder() -->
+        <div class="form-group">
+          <label for="username" id="label-username" class="form-label" data-testid="label-username">Username</label>
+          <input  type="text"     id="username"    name="username"    class="form-input"
+                  placeholder="Enter your username"  data-testid="input-username"
+                  aria-label="Username"  aria-required="true" />
+        </div>
+
+        <!-- EMAIL INPUT -->
+        <div class="form-group">
+          <label for="email" id="label-email" class="form-label" data-testid="label-email">Email Address</label>
+          <input  type="email"    id="email"       name="email"       class="form-input"
+                  placeholder="Enter your email"     data-testid="input-email"
+                  aria-label="Email Address" />
+        </div>
+
+        <!-- PASSWORD INPUT -->
+        <div class="form-group">
+          <label for="password" id="label-password" class="form-label" data-testid="label-password">Password</label>
+          <input  type="password" id="password"    name="password"    class="form-input"
+                  placeholder="Enter your password"  data-testid="input-password"
+                  aria-label="Password" />
+        </div>
+
+        <!-- NUMBER INPUT -->
+        <div class="form-group">
+          <label for="age" id="label-age" class="form-label" data-testid="label-age">Age</label>
+          <input  type="number"   id="age"         name="age"         class="form-input"
+                  placeholder="Enter your age" min="1" max="120"      data-testid="input-age"
+                  aria-label="Age" />
+        </div>
+
+        <!-- Date picker and slider are available in Widgets section to avoid repeated fields -->
+
+        <!-- TEXTAREA -->
+        <div class="form-group">
+          <label for="message" id="label-message" class="form-label" data-testid="label-message">Message</label>
+          <textarea id="message" name="message" class="form-textarea" rows="4"
+                    placeholder="Enter your message" data-testid="input-message"
+                    aria-label="Message"></textarea>
+        </div>
+
+        <!-- SUBMIT & RESET BUTTONS -->
+        <div class="form-actions">
+          <button type="submit" id="btn-login-submit" name="btn-login-submit" class="btn btn-primary"
+                  data-testid="btn-login-submit" aria-label="Submit Login Form">Login</button>
+          <button type="reset"  id="btn-login-reset"  name="btn-login-reset"  class="btn btn-secondary"
+                  data-testid="btn-login-reset" aria-label="Reset Login Form">Reset</button>
+        </div>
+        <p id="form-result" class="result-text" data-testid="form-result"></p>
+      </form>
+
+      <!-- CHECKBOXES — get_by_role("checkbox"), .check() / .uncheck() -->
+      <div id="checkbox-group" class="form-card" data-testid="checkbox-group">
+        <h3 id="checkbox-heading" class="form-title" data-testid="checkbox-heading">Checkboxes</h3>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chk-terms"       name="chk-terms"       class="form-checkbox"
+                 value="terms"   data-testid="chk-terms"   aria-label="Accept Terms and Conditions" />
+          <label for="chk-terms" id="label-chk-terms" class="checkbox-label" data-testid="label-chk-terms">Accept Terms and Conditions</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="chk-newsletter"  name="chk-newsletter"  class="form-checkbox"
+                 value="newsletter" data-testid="chk-newsletter" aria-label="Subscribe to Newsletter" checked />
+          <label for="chk-newsletter" id="label-chk-newsletter" class="checkbox-label" data-testid="label-chk-newsletter">Subscribe to Newsletter</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="chk-updates"     name="chk-updates"     class="form-checkbox"
+                 value="updates" data-testid="chk-updates" aria-label="Receive Product Updates" />
+          <label for="chk-updates" id="label-chk-updates" class="checkbox-label" data-testid="label-chk-updates">Receive Product Updates</label>
+        </div>
+      </div>
+
+      <!-- RADIO BUTTONS — get_by_role("radio") -->
+      <div id="radio-group" class="form-card" data-testid="radio-group">
+        <h3 id="radio-heading" class="form-title" data-testid="radio-heading">Radio Buttons</h3>
+        <fieldset id="gender-fieldset" class="radio-fieldset" data-testid="gender-fieldset">
+          <legend id="gender-legend" class="radio-legend" data-testid="gender-legend">Gender</legend>
+          <div class="radio-item">
+            <input type="radio" id="radio-male"   name="gender" class="form-radio" value="male"   data-testid="radio-male"   aria-label="Male" />
+            <label for="radio-male"   id="label-radio-male"   class="radio-label" data-testid="label-radio-male">Male</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" id="radio-female" name="gender" class="form-radio" value="female" data-testid="radio-female" aria-label="Female" />
+            <label for="radio-female" id="label-radio-female" class="radio-label" data-testid="label-radio-female">Female</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" id="radio-other"  name="gender" class="form-radio" value="other"  data-testid="radio-other"  aria-label="Other" checked />
+            <label for="radio-other"  id="label-radio-other"  class="radio-label" data-testid="label-radio-other">Other</label>
+          </div>
+        </fieldset>
+
+        <fieldset id="plan-fieldset" class="radio-fieldset" data-testid="plan-fieldset">
+          <legend id="plan-legend" class="radio-legend" data-testid="plan-legend">Subscription Plan</legend>
+          <div class="radio-item">
+            <input type="radio" id="radio-free"  name="plan" class="form-radio" value="free"  data-testid="radio-free"  aria-label="Free Plan" />
+            <label for="radio-free"  id="label-radio-free"  class="radio-label" data-testid="label-radio-free">Free Plan</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" id="radio-pro"   name="plan" class="form-radio" value="pro"   data-testid="radio-pro"   aria-label="Pro Plan" checked />
+            <label for="radio-pro"   id="label-radio-pro"   class="radio-label" data-testid="label-radio-pro">Pro Plan</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" id="radio-enterprise" name="plan" class="form-radio" value="enterprise" data-testid="radio-enterprise" aria-label="Enterprise Plan" />
+            <label for="radio-enterprise" id="label-radio-enterprise" class="radio-label" data-testid="label-radio-enterprise">Enterprise Plan</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- SELECT / DROPDOWN — get_by_role("combobox"), get_by_label("Country"), .select_option() -->
+      <div id="select-group" class="form-card" data-testid="select-group">
+        <h3 id="select-heading" class="form-title" data-testid="select-heading">Dropdowns &amp; Select</h3>
+
+        <!-- SINGLE SELECT -->
+        <div class="form-group">
+          <label for="country" id="label-country" class="form-label" data-testid="label-country">Country</label>
+          <select id="country" name="country" class="form-select" data-testid="select-country" aria-label="Country">
+            <option value="">-- Select Country --</option>
+            <option value="US">United States</option>
+            <option value="UK">United Kingdom</option>
+            <option value="IN">India</option>
+            <option value="AU">Australia</option>
+            <option value="CA">Canada</option>
+          </select>
+        </div>
+
+        <!-- MULTIPLE SELECT -->
+        <div class="form-group">
+          <label for="interests" id="label-interests" class="form-label" data-testid="label-interests">Interests (multi-select)</label>
+          <select id="interests" name="interests" class="form-select" multiple size="5"
+                  data-testid="select-interests" aria-label="Interests">
+            <option value="sports">Sports</option>
+            <option value="music">Music</option>
+            <option value="coding">Coding</option>
+            <option value="travel">Travel</option>
+            <option value="gaming">Gaming</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TABLES SECTION — table, thead, tbody, tr, td
+         ================================================================ -->
+    <section id="tables-section" class="section" data-testid="tables-section">
+      <h2 id="tables-heading" class="section-heading" data-testid="tables-heading">Table</h2>
+
+      <table id="users-table" class="data-table" data-testid="users-table" aria-label="Users Table">
+        <thead id="table-header" class="table-header" data-testid="table-header">
+          <tr>
+            <th id="th-id"     class="th" scope="col" data-testid="th-id">ID</th>
+            <th id="th-name"   class="th" scope="col" data-testid="th-name">Name</th>
+            <th id="th-email"  class="th" scope="col" data-testid="th-email">Email</th>
+            <th id="th-role"   class="th" scope="col" data-testid="th-role">Role</th>
+            <th id="th-status" class="th" scope="col" data-testid="th-status">Status</th>
+            <th id="th-action" class="th" scope="col" data-testid="th-action">Action</th>
+          </tr>
+        </thead>
+        <tbody id="table-body" class="table-body" data-testid="table-body">
+          <tr id="row-john" class="table-row" data-testid="row-john" data-name="John Doe">
+            <td class="td" data-testid="cell-john-id">1</td>
+            <td class="td" data-testid="cell-john-name">John Doe</td>
+            <td class="td" data-testid="cell-john-email">john@example.com</td>
+            <td class="td" data-testid="cell-john-role">Admin</td>
+            <td class="td" data-testid="cell-john-status"><span class="badge badge-active">Active</span></td>
+            <td class="td" data-testid="cell-john-action">
+              <button id="btn-edit-john"   name="btn-edit-john"   class="btn-sm btn-edit"   data-testid="btn-edit-john"   type="button">Edit</button>
+              <button id="btn-delete-john" name="btn-delete-john" class="btn-sm btn-delete" data-testid="btn-delete-john" type="button">Delete</button>
+            </td>
+          </tr>
+          <tr id="row-jane" class="table-row" data-testid="row-jane" data-name="Jane Smith">
+            <td class="td" data-testid="cell-jane-id">2</td>
+            <td class="td" data-testid="cell-jane-name">Jane Smith</td>
+            <td class="td" data-testid="cell-jane-email">jane@example.com</td>
+            <td class="td" data-testid="cell-jane-role">Editor</td>
+            <td class="td" data-testid="cell-jane-status"><span class="badge badge-active">Active</span></td>
+            <td class="td" data-testid="cell-jane-action">
+              <button id="btn-edit-jane"   name="btn-edit-jane"   class="btn-sm btn-edit"   data-testid="btn-edit-jane"   type="button">Edit</button>
+              <button id="btn-delete-jane" name="btn-delete-jane" class="btn-sm btn-delete" data-testid="btn-delete-jane" type="button">Delete</button>
+            </td>
+          </tr>
+          <tr id="row-bob" class="table-row" data-testid="row-bob" data-name="Bob Wilson">
+            <td class="td" data-testid="cell-bob-id">3</td>
+            <td class="td" data-testid="cell-bob-name">Bob Wilson</td>
+            <td class="td" data-testid="cell-bob-email">bob@example.com</td>
+            <td class="td" data-testid="cell-bob-role">Viewer</td>
+            <td class="td" data-testid="cell-bob-status"><span class="badge badge-inactive">Inactive</span></td>
+            <td class="td" data-testid="cell-bob-action">
+              <button id="btn-edit-bob"   name="btn-edit-bob"   class="btn-sm btn-edit"   data-testid="btn-edit-bob"   type="button">Edit</button>
+              <button id="btn-delete-bob" name="btn-delete-bob" class="btn-sm btn-delete" data-testid="btn-delete-bob" type="button">Delete</button>
+            </td>
+          </tr>
+          <tr id="row-alice" class="table-row" data-testid="row-alice" data-name="Alice Brown">
+            <td class="td" data-testid="cell-alice-id">4</td>
+            <td class="td" data-testid="cell-alice-name">Alice Brown</td>
+            <td class="td" data-testid="cell-alice-email">alice@example.com</td>
+            <td class="td" data-testid="cell-alice-role">Admin</td>
+            <td class="td" data-testid="cell-alice-status"><span class="badge badge-active">Active</span></td>
+            <td class="td" data-testid="cell-alice-action">
+              <button id="btn-edit-alice"   name="btn-edit-alice"   class="btn-sm btn-edit"   data-testid="btn-edit-alice"   type="button">Edit</button>
+              <button id="btn-delete-alice" name="btn-delete-alice" class="btn-sm btn-delete" data-testid="btn-delete-alice" type="button">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ================================================================
+         DYNAMIC SECTION — elements appearing/disappearing via JS
+         ================================================================ -->
+    <section id="dynamic-section" class="section" data-testid="dynamic-section">
+      <h2 id="dynamic-heading" class="section-heading" data-testid="dynamic-heading">Dynamic Elements</h2>
+
+      <!-- SHOW / HIDE element — wait_for(state="visible") -->
+      <div id="dynamic-controls" class="button-group" data-testid="dynamic-controls">
+        <button id="btn-show-box"  name="btn-show-box"  class="btn btn-primary"   type="button" data-testid="btn-show-box"  onclick="showBox()">Show Box</button>
+        <button id="btn-hide-box"  name="btn-hide-box"  class="btn btn-secondary" type="button" data-testid="btn-hide-box"  onclick="hideBox()">Hide Box</button>
+        <button id="btn-toggle-box"name="btn-toggle-box"class="btn btn-info"      type="button" data-testid="btn-toggle-box"onclick="toggleBox()">Toggle Box</button>
+      </div>
+      <div id="dynamic-box" class="dynamic-box hidden" data-testid="dynamic-box" role="status">
+        I appeared dynamically!
+      </div>
+
+      <!-- DELAYED ELEMENT — appears after timeout -->
+      <div class="form-group" style="margin-top:1rem;">
+        <button id="btn-load-content" name="btn-load-content" class="btn btn-primary" type="button"
+                data-testid="btn-load-content" onclick="loadContent()">Load Content (2s delay)</button>
+      </div>
+      <div id="lazy-content" class="lazy-content hidden" data-testid="lazy-content" role="status">
+        Lazy loaded content is now visible!
+      </div>
+
+      <!-- COUNTER — dynamic text change -->
+      <div class="form-group" style="margin-top:1rem;">
+        <button id="btn-increment" name="btn-increment" class="btn btn-primary"   type="button" data-testid="btn-increment" onclick="increment()">+ Increment</button>
+        <button id="btn-decrement" name="btn-decrement" class="btn btn-secondary" type="button" data-testid="btn-decrement" onclick="decrement()">- Decrement</button>
+        <button id="btn-reset-counter" name="btn-reset-counter" class="btn btn-warning" type="button" data-testid="btn-reset-counter" onclick="resetCounter()">Reset</button>
+        <span id="counter-value" class="counter-value" data-testid="counter-value" role="status">0</span>
+      </div>
+
+      <!-- SEARCH — dynamic filter list -->
+      <div class="form-group" style="margin-top:1rem;">
+        <label for="search-input" id="label-search" class="form-label" data-testid="label-search">Search Fruits</label>
+        <input type="search" id="search-input" name="search-input" class="form-input"
+               placeholder="Type to filter fruits…" data-testid="input-search"
+               aria-label="Search Fruits" oninput="filterFruits(this.value)" />
+        <ul id="fruits-list" class="fruits-list" data-testid="fruits-list" role="list">
+          <li class="fruit-item" data-testid="fruit-apple"  data-value="apple">Apple</li>
+          <li class="fruit-item" data-testid="fruit-banana" data-value="banana">Banana</li>
+          <li class="fruit-item" data-testid="fruit-cherry" data-value="cherry">Cherry</li>
+          <li class="fruit-item" data-testid="fruit-date"   data-value="date">Date</li>
+          <li class="fruit-item" data-testid="fruit-elderberry" data-value="elderberry">Elderberry</li>
+          <li class="fruit-item" data-testid="fruit-fig"    data-value="fig">Fig</li>
+          <li class="fruit-item" data-testid="fruit-grape"  data-value="grape">Grape</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         WIDGETS SECTION — tabs, accordion, modal
+         ================================================================ -->
+    <section id="widgets-section" class="section" data-testid="widgets-section">
+      <h2 id="widgets-heading" class="section-heading" data-testid="widgets-heading">Widgets</h2>
+
+      <!-- AUTO COMPLETE -->
+      <div id="autocomplete-widget" class="form-card" data-testid="autocomplete-widget">
+        <h3 id="autocomplete-heading" class="section-sub-heading" data-testid="autocomplete-heading">Auto Complete</h3>
+        <div class="form-group">
+          <label for="autocomplete-input" id="label-autocomplete" class="form-label" data-testid="label-autocomplete">Programming Language</label>
+          <input type="text" id="autocomplete-input" name="autocomplete-input" class="form-input"
+                 placeholder="Type: p, j, t, r..." data-testid="autocomplete-input"
+                 aria-label="Programming Language" oninput="filterAutocomplete(this.value)" autocomplete="off" />
+          <ul id="autocomplete-list" class="autocomplete-list hidden" role="listbox" data-testid="autocomplete-list" aria-label="Autocomplete Suggestions">
+            <li class="autocomplete-item" role="option" id="auto-python"     data-testid="auto-python"     data-value="Python" onclick="selectAutocomplete('Python')">Python</li>
+            <li class="autocomplete-item" role="option" id="auto-playwright" data-testid="auto-playwright" data-value="Playwright" onclick="selectAutocomplete('Playwright')">Playwright</li>
+            <li class="autocomplete-item" role="option" id="auto-javascript" data-testid="auto-javascript" data-value="JavaScript" onclick="selectAutocomplete('JavaScript')">JavaScript</li>
+            <li class="autocomplete-item" role="option" id="auto-typescript" data-testid="auto-typescript" data-value="TypeScript" onclick="selectAutocomplete('TypeScript')">TypeScript</li>
+            <li class="autocomplete-item" role="option" id="auto-java"       data-testid="auto-java"       data-value="Java" onclick="selectAutocomplete('Java')">Java</li>
+            <li class="autocomplete-item" role="option" id="auto-ruby"       data-testid="auto-ruby"       data-value="Ruby" onclick="selectAutocomplete('Ruby')">Ruby</li>
+          </ul>
+        </div>
+        <p id="autocomplete-result" class="result-text" data-testid="autocomplete-result"></p>
+      </div>
+
+      <!-- DATE PICKER -->
+      <div id="datepicker-widget" class="form-card" data-testid="datepicker-widget">
+        <h3 id="datepicker-heading" class="section-sub-heading" data-testid="datepicker-heading">Date Picker</h3>
+        <div class="form-group">
+          <label for="widget-date-picker" id="label-widget-date-picker" class="form-label" data-testid="label-widget-date-picker">Choose Date</label>
+          <input type="date" id="widget-date-picker" name="widget-date-picker" class="form-input"
+                 data-testid="widget-date-picker" aria-label="Choose Date" onchange="onDatePicked(this.value)" />
+        </div>
+        <div class="button-group" style="margin-top:0;">
+          <button id="btn-set-today" name="btn-set-today" class="btn btn-secondary" type="button" data-testid="btn-set-today" onclick="setTodayDate()">Set Today</button>
+          <button id="btn-clear-date" name="btn-clear-date" class="btn btn-warning" type="button" data-testid="btn-clear-date" onclick="clearDate()">Clear Date</button>
+        </div>
+        <p id="date-picker-result" class="result-text" data-testid="date-picker-result"></p>
+      </div>
+
+      <!-- SLIDER -->
+      <div id="slider-widget" class="form-card" data-testid="slider-widget">
+        <h3 id="slider-heading" class="section-sub-heading" data-testid="slider-heading">Slider</h3>
+        <div class="form-group">
+          <label for="widget-slider" id="label-widget-slider" class="form-label" data-testid="label-widget-slider">Volume</label>
+          <input type="range" id="widget-slider" name="widget-slider" class="form-range"
+                 min="0" max="100" value="30" step="1" data-testid="widget-slider"
+                 aria-label="Volume Slider" oninput="updateWidgetSlider(this.value)" />
+          <span id="widget-slider-value" class="range-value" data-testid="widget-slider-value">30</span>
+        </div>
+      </div>
+
+      <!-- PROGRESS BAR -->
+      <div id="progress-widget" class="form-card" data-testid="progress-widget">
+        <h3 id="progress-heading" class="section-sub-heading" data-testid="progress-heading">Progress Bar</h3>
+        <div id="progress-track" class="progress-track" data-testid="progress-track">
+          <div id="progress-fill" class="progress-fill" role="progressbar" aria-label="Upload Progress"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-testid="progress-fill"></div>
+        </div>
+        <p id="progress-value" class="progress-value" data-testid="progress-value">0%</p>
+        <div class="button-group" style="margin-top:0.75rem;">
+          <button id="btn-progress-start" name="btn-progress-start" class="btn btn-primary" type="button" data-testid="btn-progress-start" onclick="startProgress()">Start Progress</button>
+          <button id="btn-progress-reset" name="btn-progress-reset" class="btn btn-secondary" type="button" data-testid="btn-progress-reset" onclick="resetProgress()">Reset Progress</button>
+        </div>
+      </div>
+
+      <!-- MENU -->
+      <div id="menu-widget" class="form-card" data-testid="menu-widget">
+        <h3 id="menu-heading" class="section-sub-heading" data-testid="menu-heading">Menu</h3>
+        <ul id="widget-menu" class="widget-menu" role="menu" data-testid="widget-menu" aria-label="Widget Menu">
+          <li class="widget-menu-item" role="menuitem" id="menu-dashboard" data-testid="menu-dashboard" onclick="onMenuSelect('Dashboard')">Dashboard</li>
+          <li class="widget-menu-item has-submenu" role="menuitem" id="menu-settings" data-testid="menu-settings">
+            Settings
+            <ul class="widget-submenu" role="menu" id="settings-submenu" data-testid="settings-submenu">
+              <li class="widget-submenu-item" role="menuitem" id="submenu-profile" data-testid="submenu-profile" onclick="onMenuSelect('Profile Settings')">Profile Settings</li>
+              <li class="widget-submenu-item" role="menuitem" id="submenu-security" data-testid="submenu-security" onclick="onMenuSelect('Security Settings')">Security Settings</li>
+            </ul>
+          </li>
+          <li class="widget-menu-item" role="menuitem" id="menu-reports" data-testid="menu-reports" onclick="onMenuSelect('Reports')">Reports</li>
+        </ul>
+        <p id="menu-result" class="result-text" data-testid="menu-result"></p>
+      </div>
+
+      <!-- TABS — get_by_role("tab") -->
+      <div id="tabs-container" class="tabs-container" data-testid="tabs-container">
+        <div id="tabs-list" class="tabs-list" role="tablist" data-testid="tabs-list" aria-label="Content Tabs">
+          <button id="tab-profile"   class="tab-btn active" role="tab" type="button" data-testid="tab-profile"
+                  aria-selected="true"  aria-controls="tab-content-profile"  onclick="showTab('profile')">Profile</button>
+          <button id="tab-settings"  class="tab-btn"        role="tab" type="button" data-testid="tab-settings"
+                  aria-selected="false" aria-controls="tab-content-settings" onclick="showTab('settings')">Settings</button>
+          <button id="tab-security"  class="tab-btn"        role="tab" type="button" data-testid="tab-security"
+                  aria-selected="false" aria-controls="tab-content-security" onclick="showTab('security')">Security</button>
+        </div>
+        <div id="tab-content-profile"  class="tab-content active" role="tabpanel" data-testid="tab-content-profile"  aria-labelledby="tab-profile">
+          <p id="profile-text" data-testid="profile-text">This is the <strong>Profile</strong> tab content. Edit your personal details here.</p>
+        </div>
+        <div id="tab-content-settings" class="tab-content"        role="tabpanel" data-testid="tab-content-settings" aria-labelledby="tab-settings">
+          <p id="settings-text" data-testid="settings-text">This is the <strong>Settings</strong> tab content. Configure your preferences here.</p>
+        </div>
+        <div id="tab-content-security" class="tab-content"        role="tabpanel" data-testid="tab-content-security" aria-labelledby="tab-security">
+          <p id="security-text" data-testid="security-text">This is the <strong>Security</strong> tab content. Manage your password and 2FA here.</p>
+        </div>
+      </div>
+
+      <!-- ACCORDION -->
+      <div id="accordion" class="accordion" data-testid="accordion">
+        <h3 id="accordion-heading" class="section-sub-heading" data-testid="accordion-heading">Accordion</h3>
+
+        <div id="accordion-item-1" class="accordion-item" data-testid="accordion-item-1">
+          <button id="accordion-btn-1" class="accordion-btn" type="button" data-testid="accordion-btn-1"
+                  aria-expanded="false" aria-controls="accordion-panel-1" onclick="toggleAccordion(1)">
+            What is Playwright?
+          </button>
+          <div id="accordion-panel-1" class="accordion-panel" data-testid="accordion-panel-1" role="region">
+            <p>Playwright is a framework for web testing and automation by Microsoft.</p>
+          </div>
+        </div>
+
+        <div id="accordion-item-2" class="accordion-item" data-testid="accordion-item-2">
+          <button id="accordion-btn-2" class="accordion-btn" type="button" data-testid="accordion-btn-2"
+                  aria-expanded="false" aria-controls="accordion-panel-2" onclick="toggleAccordion(2)">
+            What locator types does Playwright support?
+          </button>
+          <div id="accordion-panel-2" class="accordion-panel" data-testid="accordion-panel-2" role="region">
+            <p>get_by_text, get_by_role, get_by_label, get_by_placeholder, get_by_test_id, CSS selectors, XPath, and more.</p>
+          </div>
+        </div>
+
+        <div id="accordion-item-3" class="accordion-item" data-testid="accordion-item-3">
+          <button id="accordion-btn-3" class="accordion-btn" type="button" data-testid="accordion-btn-3"
+                  aria-expanded="false" aria-controls="accordion-panel-3" onclick="toggleAccordion(3)">
+            Why use a local practice page?
+          </button>
+          <div id="accordion-panel-3" class="accordion-panel" data-testid="accordion-panel-3" role="region">
+            <p>Live sites change their UI over time. A local page gives you full control and stable test targets.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL — page.locator(".modal") -->
+      <div id="modal-controls" class="button-group" style="margin-top:1.5rem;">
+        <button id="btn-open-modal"    name="btn-open-modal"    class="btn btn-primary" type="button"
+                data-testid="btn-open-modal"    onclick="openModal()">Open Modal</button>
+      </div>
+
+      <div id="modal-overlay" class="modal-overlay hidden" data-testid="modal-overlay" role="presentation">
+        <div id="modal"  class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-testid="modal">
+          <div id="modal-header" class="modal-header" data-testid="modal-header">
+            <h3 id="modal-title" class="modal-title" data-testid="modal-title">Modal Dialog</h3>
+            <button id="btn-close-modal" name="btn-close-modal" class="close-btn" type="button"
+                    data-testid="btn-close-modal" aria-label="Close Modal" onclick="closeModal()">&#x2715;</button>
+          </div>
+          <div id="modal-body" class="modal-body" data-testid="modal-body">
+            <p id="modal-text" data-testid="modal-text">This is the modal body content. You can interact with elements inside here.</p>
+            <input type="text" id="modal-input" name="modal-input" class="form-input"
+                   placeholder="Type inside modal" data-testid="modal-input" aria-label="Modal Input" />
+          </div>
+          <div id="modal-footer" class="modal-footer" data-testid="modal-footer">
+            <button id="btn-modal-ok"     name="btn-modal-ok"     class="btn btn-primary"   type="button"
+                    data-testid="btn-modal-ok"     onclick="closeModal()">OK</button>
+            <button id="btn-modal-cancel" name="btn-modal-cancel" class="btn btn-secondary" type="button"
+                    data-testid="btn-modal-cancel" onclick="closeModal()">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         DRAG & DROP SECTION — source.drag_to(target)
+         ================================================================ -->
+    <section id="dragdrop-section" class="section" data-testid="dragdrop-section">
+      <h2 id="dragdrop-heading" class="section-heading" data-testid="dragdrop-heading">Drag &amp; Drop</h2>
+
+      <div id="drag-area" class="drag-area" data-testid="drag-area">
+        <div id="draggable-item"  class="draggable"  data-testid="draggable-item"
+             draggable="true" role="button" aria-grabbed="false"
+             ondragstart="onDragStart(event)" ondragend="onDragEnd(event)">
+          &#9654; Drag Me
+        </div>
+        <div id="drop-zone" class="drop-zone" data-testid="drop-zone"
+             role="region" aria-label="Drop Zone"
+             ondragover="onDragOver(event)" ondrop="onDrop(event)">
+          Drop Here
+        </div>
+      </div>
+      <p id="drag-result" class="result-text" data-testid="drag-result"></p>
+    </section>
+
+    <!-- ================================================================
+         FILE UPLOAD SECTION — input[type='file']
+         ================================================================ -->
+    <section id="upload-section" class="section" data-testid="upload-section">
+      <h2 id="upload-heading" class="section-heading" data-testid="upload-heading">File Upload</h2>
+
+      <!-- DOWNLOAD DUMMY FILES -->
+      <div id="download-files" class="form-card" data-testid="download-files">
+        <h3 id="download-heading" class="section-sub-heading" data-testid="download-heading">Download Dummy Files</h3>
+        <p id="download-note" class="static-paragraph" data-testid="download-note">Use these links to validate browser download automation cases.</p>
+        <div id="download-links" class="download-links" data-testid="download-links">
+          <a id="download-dummy-image" name="download-dummy-image" class="download-link" data-testid="download-dummy-image"
+             href="assets/dummy-image.svg" download="dummy-image.svg" target="_blank" rel="noopener" role="link">
+            Download Dummy Image (SVG)
+          </a>
+        </div>
+      </div>
+
+      <!-- FILE UPLOAD (single or multiple in one control) -->
+      <div class="form-group">
+        <label for="single-file-upload" id="label-single-upload" class="form-label" data-testid="label-single-upload">Upload Files</label>
+        <input type="file" id="single-file-upload" name="single-file-upload" class="file-input"
+               multiple data-testid="input-single-file" aria-label="Upload Files"
+               onchange="showFileName(this, 'single-file-name')" />
+        <p id="single-file-name" class="result-text" data-testid="single-file-name"></p>
+      </div>
+
+      <!-- PASTE IMAGE TEST CASE -->
+      <div id="paste-image-widget" class="form-card" data-testid="paste-image-widget">
+        <h3 id="paste-image-heading" class="section-sub-heading" data-testid="paste-image-heading">Paste Image</h3>
+        <label for="paste-image-zone" id="label-paste-image" class="form-label" data-testid="label-paste-image">Paste area (Ctrl+V)</label>
+        <div id="paste-image-zone" name="paste-image-zone" class="paste-zone" data-testid="paste-image-zone"
+             contenteditable="true" role="textbox" aria-label="Paste image zone" onpaste="handleImagePaste(event)">
+          Click here and paste an image from clipboard.
+        </div>
+        <div class="button-group" style="margin-top:0.75rem;">
+          <button id="btn-clear-pasted-image" name="btn-clear-pasted-image" class="btn btn-secondary" type="button"
+                  data-testid="btn-clear-pasted-image" onclick="clearPastedImage()">Clear Pasted Image</button>
+        </div>
+        <img id="pasted-image-preview" class="pasted-image-preview hidden" data-testid="pasted-image-preview" alt="Pasted preview" />
+        <p id="paste-image-result" class="result-text" data-testid="paste-image-result"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer id="page-footer" class="footer" data-testid="page-footer" role="contentinfo">
+    <p id="footer-text" class="footer-text" data-testid="footer-text">Playwright Practice Page — Local Automation Test Site</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
